@@ -155,4 +155,4 @@ git submodule update --init --recursive
 
 ## Blockchain node (demo forks)
 
-`logos-blockchain-module` and `logos-blockchain-ui` here are **forks of the official modules** (testnet 0.2.0), patched for the node-running demo — a tip-race crash fix in the core, plus `ibd.peers` autofill and honest errors in the UI. See each module's README.
+`logos-blockchain-module` here is a **fork of the official module** (testnet 0.2.0), patched for the node-running demo with a tip-race crash fix. The 1-click UI fork (`logos_node_1click`) was an experiment that ended on 2026-11-30: its releases are unpublished and its useful changes live in the official app.
