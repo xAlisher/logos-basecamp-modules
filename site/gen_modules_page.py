@@ -166,7 +166,7 @@ A = [
 
 # ── Android apps (F-Droid repo) ──
 ANDROID = [
- dict(title='Node Remote', ver='0.2.1', bytes=28188011, cat='Internet',
+ dict(title='Node Remote', ver='0.2.1', bytes=28188011, cat='Internet', maintained=False,
       apk='node-remote-0.2.1-arm64.apk',
       iconpath=os.path.expanduser('/home/alisher/basecamp/modules/node-remote/node-remote-bc/node_remote_ui/icons/node-remote.png'),
       desc='Watch and control your Logos blockchain node from your phone, over Tor. See your leader rewards and claim them.'),
@@ -236,11 +236,13 @@ def cards(bucket):
 
 n_cat = sum(1 for m in A if m['bucket'] == 'catalog')
 n_unmaintained = sum(1 for m in A if m['bucket'] in ('github', 'untested'))
-n_android = len(ANDROID)
+n_android = sum(1 for a in ANDROID if a.get('maintained', True))
+n_android_old = len(ANDROID) - n_android
 
 catalog_cards = cards('catalog')
 unmaintained_cards = cards('github') + '\n' + cards('untested')
-android_cards = '\n'.join(apk_card(a) for a in ANDROID)
+android_cards = '\n'.join(apk_card(a) for a in ANDROID if a.get('maintained', True))
+android_old_cards = '\n'.join(apk_card(a) for a in ANDROID if not a.get('maintained', True))
 
 PAGE = f'''<!doctype html>
 <html lang="en">
@@ -367,6 +369,12 @@ PAGE = f'''<!doctype html>
   <main>
 {android_cards}
   </main>
+  <details class="group">
+    <summary>Not currently maintained <span class="count">{n_android_old}</span> <span class="note">&mdash; still in the F-Droid repo; may not work with the current network</span></summary>
+    <main>
+{android_old_cards}
+    </main>
+  </details>
 </div>
 
 <footer>
