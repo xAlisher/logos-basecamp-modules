@@ -100,7 +100,10 @@ def read_meta(m):
         if j.get('name') == prim:
             depth = f.count(os.sep)
             if best is None or depth < best[0]:
-                best = (depth, j.get('version'), j.get('dependencies') or j.get('requires') or [])
+                deps = j.get('dependencies') or j.get('requires') or []
+                # A dependency is a bare name or {"name": …, "version": …}; the card shows the name.
+                deps = [d.get('name', '') if isinstance(d, dict) else d for d in deps]
+                best = (depth, j.get('version'), deps)
     if best:
         return best[1], best[2]
     return None, []
@@ -125,6 +128,10 @@ A = [
  dict(bucket='catalog', repo='receiver-basecamp', title='Receiver', primary='receiver_ui', cat='Streaming', icon='',
       iconpath=os.path.expanduser('~/basecamp/modules/receiver-basecamp/qml/receiver.png'),
       desc='Discover and listen to decentralized Logos radio broadcasts over the delivery module, via Tor. Bundles its own ffplay + Tor, zero-install (Linux + macOS).'),
+ dict(bucket='catalog', repo='rln-basecamp', title='RLN Membership', primary='rln_ui', cat='Messaging', icon='',
+      mdir=os.path.expanduser('~/basecamp/modules/rln-basecamp'),
+      iconpath=os.path.expanduser('~/basecamp/modules/rln-basecamp/src/icons/icon.png'),
+      desc='Can this Basecamp send on Logos Messaging? Shows the Messaging and Mix memberships, and when the free one fails, why and the steps to fund the node yourself. Read-only. Linux + macOS.'),
  dict(bucket='catalog', repo='booth-basecamp', title='Booth (xRadio)', primary='radio_ui', cat='Streaming', icon='',
       iconpath=os.path.expanduser('~/basecamp/modules/booth-basecamp/radio_ui/icons/radio.png'),
       desc='Broadcast your own decentralized station: play a folder of audio files or stream from OBS, announced over the delivery module via Tor. Bundles its own MediaMTX, Tor and ffmpeg, zero-install (Linux + macOS).'),
