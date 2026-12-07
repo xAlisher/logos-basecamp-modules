@@ -58,3 +58,7 @@
 [submodule "submodules/node-remote"]
 	path = submodules/node-remote
 	url = https://github.com/xAlisher/node-remote.git
+[submodule "submodules/rln-basecamp"]
+	path = submodules/rln-basecamp
+	url = https://github.com/xAlisher/rln-basecamp
+	branch = master
