@@ -358,7 +358,7 @@ PAGE = f'''<!doctype html>
 
 <div class="panel on" id="panel-modules">
   <div class="ptop"><span class="sub">{n_cat} Basecamp modules &middot; install with the Package Manager</span></div>
-  <details class="help"><summary>How to install</summary><ol><li>Install <a href="https://docs.logos.co/basecamp/install-logos-basecamp">Basecamp</a>, the Logos desktop app.</li><li>Open <b>Package Manager &rarr; Add repository</b> and paste <code>{REPO_JSON}</code><button class="copy" type="button" data-copy="{REPO_JSON}">Copy</button></li><li>Pick a module from the catalog and click <b>Install</b>.</li></ol></details>
+  <details class="help" open><summary>How to install</summary><ol><li>Install <a href="https://docs.logos.co/basecamp/install-logos-basecamp">Basecamp</a>, the Logos desktop app.</li><li>Open <b>Settings &rarr; Package Repositories</b>, paste <code>{REPO_JSON}</code><button class="copy" type="button" data-copy="{REPO_JSON}">Copy</button> under <b>Add a repository</b> and click <b>Add</b>.</li><li>Pick a module from the catalog and click <b>Install</b>.</li></ol></details>
   <main>
 {catalog_cards}
   </main>
@@ -372,7 +372,7 @@ PAGE = f'''<!doctype html>
 
 <div class="panel " id="panel-apps">
   <div class="ptop"><span class="sub">{n_android} Android apps &middot; add the repo in F-Droid for auto-updates</span><a class="addrepo" href="{FDROID_REPO}?fingerprint={FDROID_FP}">+ Add F-Droid repo</a></div>
-  <details class="help"><summary>How to install</summary><ol><li>Install the <a href="https://f-droid.org">F-Droid</a> app.</li><li>Tap <b>+ Add F-Droid repo</b> above (or add <code>{FDROID_REPO}</code><button class="copy" type="button" data-copy="{FDROID_REPO}">Copy</button> fingerprint <code>{FDROID_FP}</code>).</li><li>Open the app in F-Droid and tap <b>Install</b>.</li></ol></details>
+  <details class="help" open><summary>How to install</summary><ol><li>Install the <a href="https://f-droid.org">F-Droid</a> app.</li><li>Tap <b>+ Add F-Droid repo</b> above (or add <code>{FDROID_REPO}</code><button class="copy" type="button" data-copy="{FDROID_REPO}">Copy</button> fingerprint <code>{FDROID_FP}</code>).</li><li>Open the app in F-Droid and tap <b>Install</b>.</li></ol></details>
   <main>
 {android_cards}
   </main>
